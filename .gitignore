@@ -1,0 +1,6 @@
+# senha do Wi-Fi: nunca vai para o GitHub
+firmware/cardiolink/config.h
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

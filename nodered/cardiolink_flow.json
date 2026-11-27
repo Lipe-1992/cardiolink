@@ -1,0 +1,652 @@
+[
+ {
+  "id": "tab_cardiolink",
+  "type": "tab",
+  "label": "CardioLink",
+  "disabled": false,
+  "info": "Painel do cuidador: recebe as medições do ESP32 pelo broker MQTT e envia comandos."
+ },
+ {
+  "id": "broker_hivemq",
+  "type": "mqtt-broker",
+  "name": "HiveMQ público",
+  "broker": "broker.hivemq.com",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "birthQos": "0",
+  "birthPayload": "",
+  "birthMsg": {},
+  "closeTopic": "",
+  "closeQos": "0",
+  "closePayload": "",
+  "closeMsg": {},
+  "willTopic": "",
+  "willQos": "0",
+  "willPayload": "",
+  "willMsg": {},
+  "userProps": "",
+  "sessionExpiry": ""
+ },
+ {
+  "id": "ui_tab_cl",
+  "type": "ui_tab",
+  "name": "CardioLink",
+  "icon": "favorite",
+  "order": 1,
+  "disabled": false,
+  "hidden": false
+ },
+ {
+  "id": "ui_g_med",
+  "type": "ui_group",
+  "name": "Paciente 1 - sinais vitais",
+  "tab": "ui_tab_cl",
+  "order": 1,
+  "disp": true,
+  "width": "12",
+  "collapse": false,
+  "className": ""
+ },
+ {
+  "id": "ui_g_ctl",
+  "type": "ui_group",
+  "name": "Controles remotos",
+  "tab": "ui_tab_cl",
+  "order": 2,
+  "disp": true,
+  "width": "6",
+  "collapse": false,
+  "className": ""
+ },
+ {
+  "id": "ui_base_cl",
+  "type": "ui_base",
+  "theme": {
+   "name": "theme-dark"
+  },
+  "site": {
+   "name": "CardioLink",
+   "hideToolbar": "false",
+   "allowSwipe": "false",
+   "lockMenu": "false",
+   "allowTempTheme": "true",
+   "dateFormat": "DD/MM/YYYY",
+   "sizes": {
+    "sx": 48,
+    "sy": 48,
+    "gx": 6,
+    "gy": 6,
+    "cx": 6,
+    "cy": 6,
+    "px": 0,
+    "py": 0
+   }
+  }
+ },
+ {
+  "id": "g_bpm",
+  "type": "ui_gauge",
+  "z": "tab_cardiolink",
+  "name": "BPM",
+  "group": "ui_g_med",
+  "order": 1,
+  "width": "4",
+  "height": "3",
+  "gtype": "gage",
+  "title": "Frequência cardíaca",
+  "label": "bpm",
+  "format": "{{value}}",
+  "min": "30",
+  "max": "200",
+  "colors": [
+   "#00b500",
+   "#e6e600",
+   "#ca3838"
+  ],
+  "seg1": "120",
+  "seg2": "150",
+  "diff": false,
+  "className": "",
+  "x": 520,
+  "y": 60,
+  "wires": []
+ },
+ {
+  "id": "c_bpm",
+  "type": "ui_chart",
+  "z": "tab_cardiolink",
+  "name": "Histórico BPM",
+  "group": "ui_g_med",
+  "order": 3,
+  "width": "6",
+  "height": "4",
+  "label": "BPM (últimos 10 min)",
+  "chartType": "line",
+  "legend": "false",
+  "xformat": "HH:mm:ss",
+  "interpolate": "linear",
+  "nodata": "Aguardando dados",
+  "dot": false,
+  "ymin": "40",
+  "ymax": "160",
+  "removeOlder": "10",
+  "removeOlderPoints": "",
+  "removeOlderUnit": "60",
+  "cutout": 0,
+  "useOneColor": false,
+  "useUTC": false,
+  "colors": [
+   "#ff4d6d",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000"
+  ],
+  "outputs": 1,
+  "useDifferentColor": false,
+  "className": "",
+  "x": 530,
+  "y": 100,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "in_bpm",
+  "type": "mqtt in",
+  "z": "tab_cardiolink",
+  "name": "bpm",
+  "topic": "cardiolink/paciente1/bpm",
+  "qos": "1",
+  "datatype": "auto-detect",
+  "broker": "broker_hivemq",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 140,
+  "y": 80,
+  "wires": [
+   [
+    "g_bpm",
+    "c_bpm"
+   ]
+  ]
+ },
+ {
+  "id": "g_spo2",
+  "type": "ui_gauge",
+  "z": "tab_cardiolink",
+  "name": "SpO2",
+  "group": "ui_g_med",
+  "order": 2,
+  "width": "4",
+  "height": "3",
+  "gtype": "gage",
+  "title": "Saturação de oxigênio",
+  "label": "%",
+  "format": "{{value}}",
+  "min": "70",
+  "max": "100",
+  "colors": [
+   "#ca3838",
+   "#e6e600",
+   "#00b500"
+  ],
+  "seg1": "92",
+  "seg2": "95",
+  "diff": false,
+  "className": "",
+  "x": 520,
+  "y": 160,
+  "wires": []
+ },
+ {
+  "id": "c_spo2",
+  "type": "ui_chart",
+  "z": "tab_cardiolink",
+  "name": "Histórico SpO2",
+  "group": "ui_g_med",
+  "order": 4,
+  "width": "6",
+  "height": "4",
+  "label": "SpO2 % (últimos 10 min)",
+  "chartType": "line",
+  "legend": "false",
+  "xformat": "HH:mm:ss",
+  "interpolate": "linear",
+  "nodata": "Aguardando dados",
+  "dot": false,
+  "ymin": "80",
+  "ymax": "100",
+  "removeOlder": "10",
+  "removeOlderPoints": "",
+  "removeOlderUnit": "60",
+  "cutout": 0,
+  "useOneColor": false,
+  "useUTC": false,
+  "colors": [
+   "#4cc9f0",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000"
+  ],
+  "outputs": 1,
+  "useDifferentColor": false,
+  "className": "",
+  "x": 530,
+  "y": 200,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "in_spo2",
+  "type": "mqtt in",
+  "z": "tab_cardiolink",
+  "name": "spo2",
+  "topic": "cardiolink/paciente1/spo2",
+  "qos": "1",
+  "datatype": "auto-detect",
+  "broker": "broker_hivemq",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 140,
+  "y": 180,
+  "wires": [
+   [
+    "g_spo2",
+    "c_spo2"
+   ]
+  ]
+ },
+ {
+  "id": "t_status",
+  "type": "ui_text",
+  "z": "tab_cardiolink",
+  "group": "ui_g_med",
+  "order": 5,
+  "width": "4",
+  "height": "1",
+  "name": "Status",
+  "label": "Aparelho",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "className": "",
+  "style": false,
+  "font": "",
+  "fontSize": "",
+  "color": "#000000",
+  "x": 510,
+  "y": 260,
+  "wires": []
+ },
+ {
+  "id": "in_status",
+  "type": "mqtt in",
+  "z": "tab_cardiolink",
+  "name": "status",
+  "topic": "cardiolink/paciente1/status",
+  "qos": "1",
+  "datatype": "auto-detect",
+  "broker": "broker_hivemq",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 140,
+  "y": 260,
+  "wires": [
+   [
+    "t_status"
+   ]
+  ]
+ },
+ {
+  "id": "f_alerta",
+  "type": "function",
+  "z": "tab_cardiolink",
+  "name": "Formata alerta",
+  "func": "const a = msg.payload || {};\nif (a.tipo === 'normalizado') {\n  msg.payload = `Valores normalizados (${a.bpm} bpm, ${a.spo2}%) às ${a.hora}`;\n} else {\n  msg.payload = `ALERTA: ${a.tipo} - ${a.bpm} bpm, SpO2 ${a.spo2}% às ${a.hora}`;\n}\nmsg.topic = 'CardioLink';\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 330,
+  "y": 320,
+  "wires": [
+   [
+    "t_alerta",
+    "toast_alerta"
+   ]
+  ]
+ },
+ {
+  "id": "in_alerta",
+  "type": "mqtt in",
+  "z": "tab_cardiolink",
+  "name": "alerta",
+  "topic": "cardiolink/paciente1/alerta",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "broker_hivemq",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 140,
+  "y": 320,
+  "wires": [
+   [
+    "f_alerta"
+   ]
+  ]
+ },
+ {
+  "id": "t_alerta",
+  "type": "ui_text",
+  "z": "tab_cardiolink",
+  "group": "ui_g_med",
+  "order": 6,
+  "width": "8",
+  "height": "1",
+  "name": "Último alerta",
+  "label": "Último alerta",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "className": "",
+  "style": false,
+  "font": "",
+  "fontSize": "",
+  "color": "#000000",
+  "x": 530,
+  "y": 300,
+  "wires": []
+ },
+ {
+  "id": "toast_alerta",
+  "type": "ui_toast",
+  "z": "tab_cardiolink",
+  "position": "top right",
+  "displayTime": "10",
+  "highlight": "red",
+  "sendall": true,
+  "outputs": 0,
+  "ok": "OK",
+  "cancel": "",
+  "raw": false,
+  "className": "",
+  "topic": "",
+  "name": "Notificação ao cuidador",
+  "x": 560,
+  "y": 340,
+  "wires": []
+ },
+ {
+  "id": "b_sil",
+  "type": "ui_button",
+  "z": "tab_cardiolink",
+  "name": "Silenciar",
+  "group": "ui_g_ctl",
+  "order": 1,
+  "width": "3",
+  "height": "1",
+  "passthru": false,
+  "label": "Silenciar alarme (5 min)",
+  "tooltip": "",
+  "color": "",
+  "bgcolor": "#7a1f2b",
+  "className": "",
+  "icon": "volume_off",
+  "payload": "silenciar",
+  "payloadType": "str",
+  "topic": "",
+  "topicType": "str",
+  "x": 150,
+  "y": 420,
+  "wires": [
+   [
+    "out_buzzer"
+   ]
+  ]
+ },
+ {
+  "id": "b_tst",
+  "type": "ui_button",
+  "z": "tab_cardiolink",
+  "name": "Testar",
+  "group": "ui_g_ctl",
+  "order": 2,
+  "width": "3",
+  "height": "1",
+  "passthru": false,
+  "label": "Testar buzzer (1 s)",
+  "tooltip": "",
+  "color": "",
+  "bgcolor": "",
+  "className": "",
+  "icon": "volume_up",
+  "payload": "testar",
+  "payloadType": "str",
+  "topic": "",
+  "topicType": "str",
+  "x": 140,
+  "y": 460,
+  "wires": [
+   [
+    "out_buzzer"
+   ]
+  ]
+ },
+ {
+  "id": "out_buzzer",
+  "type": "mqtt out",
+  "z": "tab_cardiolink",
+  "name": "buzzer",
+  "topic": "cardiolink/paciente1/buzzer",
+  "qos": "1",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker_hivemq",
+  "x": 420,
+  "y": 440,
+  "wires": []
+ },
+ {
+  "id": "ti_disp",
+  "type": "ui_text_input",
+  "z": "tab_cardiolink",
+  "name": "Mensagem no display",
+  "label": "Mensagem para o display (até 21 letras)",
+  "tooltip": "",
+  "group": "ui_g_ctl",
+  "order": 3,
+  "width": "6",
+  "height": "1",
+  "passthru": true,
+  "mode": "text",
+  "delay": "0",
+  "topic": "",
+  "sendOnBlur": false,
+  "className": "",
+  "topicType": "str",
+  "x": 170,
+  "y": 520,
+  "wires": [
+   [
+    "out_display"
+   ]
+  ]
+ },
+ {
+  "id": "out_display",
+  "type": "mqtt out",
+  "z": "tab_cardiolink",
+  "name": "display",
+  "topic": "cardiolink/paciente1/display",
+  "qos": "1",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker_hivemq",
+  "x": 420,
+  "y": 520,
+  "wires": []
+ },
+ {
+  "id": "form_lim",
+  "type": "ui_form",
+  "z": "tab_cardiolink",
+  "name": "Limites",
+  "label": "Limites de alarme",
+  "group": "ui_g_ctl",
+  "order": 4,
+  "width": "6",
+  "height": "1",
+  "options": [
+   {
+    "label": "BPM mínimo",
+    "value": "bpmMin",
+    "type": "number",
+    "required": true,
+    "rows": null
+   },
+   {
+    "label": "BPM máximo",
+    "value": "bpmMax",
+    "type": "number",
+    "required": true,
+    "rows": null
+   },
+   {
+    "label": "SpO2 mínima (%)",
+    "value": "spo2Min",
+    "type": "number",
+    "required": true,
+    "rows": null
+   }
+  ],
+  "formValue": {
+   "bpmMin": "50",
+   "bpmMax": "120",
+   "spo2Min": "92"
+  },
+  "payload": "",
+  "submit": "Enviar",
+  "cancel": "Limpar",
+  "topic": "topic",
+  "topicType": "msg",
+  "splitLayout": "",
+  "className": "",
+  "x": 130,
+  "y": 580,
+  "wires": [
+   [
+    "f_lim"
+   ]
+  ]
+ },
+ {
+  "id": "f_lim",
+  "type": "function",
+  "z": "tab_cardiolink",
+  "name": "Monta JSON",
+  "func": "const p = msg.payload;\nmsg.payload = JSON.stringify({ bpmMin: Number(p.bpmMin), bpmMax: Number(p.bpmMax), spo2Min: Number(p.spo2Min) });\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 290,
+  "y": 580,
+  "wires": [
+   [
+    "out_limites"
+   ]
+  ]
+ },
+ {
+  "id": "out_limites",
+  "type": "mqtt out",
+  "z": "tab_cardiolink",
+  "name": "limites",
+  "topic": "cardiolink/paciente1/limites",
+  "qos": "1",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker_hivemq",
+  "x": 450,
+  "y": 580,
+  "wires": []
+ },
+ {
+  "id": "in_tudo",
+  "type": "mqtt in",
+  "z": "tab_cardiolink",
+  "name": "tudo (debug)",
+  "topic": "cardiolink/paciente1/#",
+  "qos": "0",
+  "datatype": "auto-detect",
+  "broker": "broker_hivemq",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 150,
+  "y": 660,
+  "wires": [
+   [
+    "dbg"
+   ]
+  ]
+ },
+ {
+  "id": "dbg",
+  "type": "debug",
+  "z": "tab_cardiolink",
+  "name": "Mensagens MQTT",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "true",
+  "targetType": "full",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 380,
+  "y": 660,
+  "wires": []
+ }
+]
