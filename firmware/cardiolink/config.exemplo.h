@@ -17,3 +17,8 @@
 // Prefixo de todos os tópicos. Troque "paciente1" se houver mais de um
 // aparelho. Como o broker é público, use um nome pouco comum.
 #define TOPICO_BASE    "cardiolink/paciente1"
+
+// Só para o simulador Wokwi (deixe comentado na placa de verdade):
+// #define WIFI_CANAL       6     // a rede Wokwi-GUEST usa o canal 6
+// #define BUZZER_PASSIVO         // o buzzer do Wokwi precisa de frequência (tone)
+// #define PINO_LED_ALERTA  26    // LED que acende junto com o buzzer

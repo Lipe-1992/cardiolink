@@ -1,0 +1,10 @@
+{
+  "name": "MAX30102",
+  "author": "CardioLink",
+  "pins": ["VIN", "GND", "SCL", "SDA", "INT"],
+  "controls": [
+    { "id": "bpm", "label": "Batimentos (BPM)", "type": "range", "min": 40, "max": 180, "step": 1 },
+    { "id": "spo2", "label": "Saturação SpO2 (%)", "type": "range", "min": 85, "max": 99, "step": 1 },
+    { "id": "dedo", "label": "Dedo no sensor (1 = sim, 0 = não)", "type": "range", "min": 0, "max": 1, "step": 1 }
+  ]
+}

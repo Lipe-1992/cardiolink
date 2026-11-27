@@ -29,6 +29,7 @@ Autores: Emmannuel Felipe Nascimento de Oliveira, Stephany de Freitas Tomaz e An
 | Pasta | Conteúdo |
 |---|---|
 | [`firmware/cardiolink/`](firmware/cardiolink) | Código do ESP32 (`cardiolink.ino`) e modelo de configuração (`config.exemplo.h`) |
+| [`simulacao_wokwi/`](simulacao_wokwi) | Mesmo firmware no simulador Wokwi, com MAX30102 simulado (chip próprio) e passo a passo |
 | [`nodered/`](nodered) | Fluxo do painel do cuidador (`cardiolink_flow.json`) |
 | [`medicoes/`](medicoes) | Programa que mede os tempos de resposta e gera a tabela e o gráfico |
 | [`docs/hardware.md`](docs/hardware.md) | Componentes, ligações, esquema eletrônico e cuidados de montagem |

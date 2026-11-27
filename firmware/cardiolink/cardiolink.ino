@@ -145,7 +145,17 @@ void desenharTela() {
 }
 
 // ============================ buzzer (atuador 2) ============================
-void buzzer(bool ligar) { buzzerLigado = ligar; digitalWrite(PINO_BUZZER, ligar ? HIGH : LOW); }
+void buzzer(bool ligar) {
+  buzzerLigado = ligar;
+#ifdef PINO_LED_ALERTA                    // simulador: LED acende junto com o buzzer (aparece no vídeo)
+  digitalWrite(PINO_LED_ALERTA, ligar ? HIGH : LOW);
+#endif
+#ifdef BUZZER_PASSIVO                     // simulador Wokwi: o buzzer de lá precisa de frequência
+  if (ligar) tone(PINO_BUZZER, 2300); else noTone(PINO_BUZZER);
+#else                                     // módulo buzzer ativo: basta ligar/desligar o pino
+  digitalWrite(PINO_BUZZER, ligar ? HIGH : LOW);
+#endif
+}
 
 void atualizarBuzzer() {
   uint32_t agora = millis();
@@ -282,6 +292,9 @@ void falha(const char *msg) {
 void setup() {
   Serial.begin(115200);
   pinMode(PINO_BUZZER, OUTPUT); digitalWrite(PINO_BUZZER, LOW);   // buzzer começa desligado
+#ifdef PINO_LED_ALERTA
+  pinMode(PINO_LED_ALERTA, OUTPUT); digitalWrite(PINO_LED_ALERTA, LOW);
+#endif
   pinMode(PINO_INT, INPUT_PULLUP);                                // INT é dreno aberto
   Wire.begin(PINO_SDA, PINO_SCL);
 
@@ -300,7 +313,11 @@ void setup() {
   T_LIMITES = b + "/limites"; T_PING = b + "/ping";
 
   WiFi.mode(WIFI_STA);
+#ifdef WIFI_CANAL
+  WiFi.begin(WIFI_SSID, WIFI_SENHA, WIFI_CANAL);                // Wokwi-GUEST usa o canal 6
+#else
   WiFi.begin(WIFI_SSID, WIFI_SENHA);
+#endif
   configTime(-3 * 3600, 0, "pool.ntp.org", "a.st1.ntp.br");      // horário de Brasília
   mqtt.begin(MQTT_BROKER, MQTT_PORTA, rede);
   mqtt.setKeepAlive(10);                                           // queda detectada em ~15 s
