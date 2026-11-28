@@ -3,7 +3,7 @@
 Monitoramento remoto de **frequência cardíaca (BPM)** e **saturação de oxigênio (SpO2)** com **ESP32**, sensor **MAX30102** e protocolo **MQTT**.
 
 Trabalho final da disciplina *Objetos Inteligentes Conectados*, Faculdade de Computação e Informática, Universidade Presbiteriana Mackenzie.
-Autores: Emmannuel Felipe Nascimento de Oliveira, Stephany de Freitas Tomaz e André Luis de Oliveira.
+Autores: Emmannuel Felipe Nascimento de Oliveira e Stephany de Freitas Tomaz.
 
 > Protótipo acadêmico de apoio ao cuidado. **Não substitui equipamentos médicos certificados** nem a avaliação de profissionais de saúde.
 
