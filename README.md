@@ -7,6 +7,11 @@ Autores: Emmannuel Felipe Nascimento de Oliveira e Stephany de Freitas Tomaz.
 
 > Protótipo acadêmico de apoio ao cuidado. **Não substitui equipamentos médicos certificados** nem a avaliação de profissionais de saúde.
 
+**Vídeo de demonstração:** https://youtu.be/cwvGJk4lOEY
+(funcionamento no simulador Wokwi, código, comunicação MQTT com o painel Node-RED e o MQTT Explorer, alerta, comandos remotos, queda e volta da conexão, e resultados)
+
+**Simulação online:** https://wokwi.com/projects/481905052858894337
+
 ![Arquitetura](docs/img/arquitetura.png)
 
 ## Como funciona
@@ -85,6 +90,18 @@ O programa mede 4 vezes cada item e gera `resultados.csv`, `tabela.md` e `grafic
 - **sensor**: da detecção do dedo até a mensagem no broker.
 
 Os detalhes do método estão no início do arquivo.
+
+**Resultados obtidos** (simulador Wokwi + broker HiveMQ público, 4 medições cada; tabela completa em [`medicoes/tabela.md`](medicoes/tabela.md)):
+
+| Sensor/atuador | Medidas | Média |
+|---|---|---|
+| Buzzer (atuador) | 430 · 435 · 421 · 423 ms | **427 ms** |
+| Display OLED (atuador) | 472 · 448 · 427 · 501 ms | **462 ms** |
+| Sensor MAX30102 | 418 · 417 · 417 · 418 ms | **418 ms** |
+
+Quase todo o tempo é a rede (ida e volta ao broker). O ESP32 executa cada comando em poucos milissegundos.
+
+![Tempos de resposta](medicoes/grafico_tempos.png)
 
 ## Tecnologias
 ESP32-DevKitC V4 · MAX30102 · SSD1306 · buzzer ativo · Arduino IDE 2 (C/C++) · arduino-mqtt · MQTT 3.1.1 · HiveMQ (broker público) · Node-RED + node-red-dashboard · Fritzing · Python (paho-mqtt, matplotlib)

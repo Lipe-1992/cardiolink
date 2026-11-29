@@ -1,0 +1,13 @@
+item,medida,tempo_ms,rtt_ms,interno_ms
+Buzzer (atuador),1,430.5,857.0,4.0
+Buzzer (atuador),2,435.0,867.1,3.0
+Buzzer (atuador),3,420.6,838.2,3.0
+Buzzer (atuador),4,423.4,844.9,2.0
+Display OLED (atuador),1,471.9,902.9,41.0
+Display OLED (atuador),2,447.8,853.6,42.0
+Display OLED (atuador),3,426.6,812.2,41.0
+Display OLED (atuador),4,501.4,961.8,41.0
+Sensor MAX30102,1,418.0,833.9,1.0
+Sensor MAX30102,2,417.0,833.9,0.0
+Sensor MAX30102,3,417.0,833.9,0.0
+Sensor MAX30102,4,418.0,833.9,1.0
