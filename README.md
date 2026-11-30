@@ -7,8 +7,8 @@ Autores: Emmannuel Felipe Nascimento de Oliveira e Stephany de Freitas Tomaz.
 
 > Protótipo acadêmico de apoio ao cuidado. **Não substitui equipamentos médicos certificados** nem a avaliação de profissionais de saúde.
 
-**Vídeo de demonstração:** https://youtu.be/cwvGJk4lOEY
-(funcionamento no simulador Wokwi, código, comunicação MQTT com o painel Node-RED e o MQTT Explorer, alerta, comandos remotos, queda e volta da conexão, e resultados)
+**Vídeo de demonstração:** https://youtu.be/m4a9eVHo13o
+(apresentação da dupla, funcionamento no simulador Wokwi, código, comunicação MQTT com o painel Node-RED e o MQTT Explorer, alerta, comandos remotos, queda e volta da conexão, e resultados)
 
 **Simulação online:** https://wokwi.com/projects/481905052858894337
 
